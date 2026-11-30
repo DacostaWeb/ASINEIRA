@@ -968,7 +968,8 @@ html[lang="en"] .title-art {
    cima da fotografia. À esquerda ficava colado à data e ao título do
    cartaz, que começam logo por baixo, e lia-se como parte deles. Branco com
    uma sombra curta, para se ler tanto no soalho claro como num fundo
-   escuro. Quem é vem da lista CREDITOS; a palavra antes muda com a língua. */
+   escuro. Quem é vem da lista CREDITOS, e vai sozinho: só o nome, sem
+   "Fotografia:" antes, que é como a Sara quer todos os créditos. */
 .credito {
   position: absolute;
   right: 8px;
@@ -985,8 +986,6 @@ html[lang="en"] .title-art {
   pointer-events: none;
 }
 .credito[hidden] { display: none; }
-.credito::before { content: "Fotografia: "; }
-html[lang="en"] .credito::before { content: "Photo: "; }
 
 @media (prefers-reduced-motion: reduce) {
   .media--eventos img,
@@ -5220,7 +5219,10 @@ html.menu-open .menu::before { opacity: 1; }
      leva o mesmo nome onde quer que apareça (cartaz, célula ao lado da
      lista, desfile de um projeto). Sem entrada aqui, não se escreve nada. */
   var CREDITOS = {
-    'dossier/assets/yolk-masterclass.jpg': '@dajoana.fotografia'
+    'dossier/assets/yolk-masterclass.jpg': '@dajoana.fotografia',
+    /* As duas a preto e branco da galeria dos espaços. */
+    'dossier/assets/torre-sineira.jpg':    '@TeresaSantos',
+    'dossier/assets/terreno.jpg':          '@TeresaSantos'
   };
 
   /* Põe na caixa o crédito da peça que se está a ver, ou esconde-o. A caixa
@@ -5230,14 +5232,42 @@ html.menu-open .menu::before { opacity: 1; }
     if (!caixa) return;
     var c = caixa.querySelector(':scope > .credito');
     var quem = peca ? CREDITOS[peca.getAttribute('src')] : '';
+    caixa._creditoPeca = quem ? peca : null;
     if (!quem) { if (c) c.hidden = true; return; }
     if (!c) {
       c = document.createElement('span');
       c.className = 'credito';
       caixa.appendChild(c);
+      /* A caixa muda de tamanho com a janela, e nasce com zero quando está
+         num menu fechado: o canto da fotografia mede-se outra vez. */
+      if (window.ResizeObserver) {
+        new ResizeObserver(function () { creditoCanto(caixa); }).observe(caixa);
+      }
     }
     c.textContent = quem;
     c.hidden = false;
+    creditoCanto(caixa);
+    if (!peca.complete) peca.addEventListener('load', function () { creditoCanto(caixa); }, { once: true });
+  }
+
+  /* O canto é o da fotografia, não o da caixa. Num cartaz é o mesmo, que a
+     fotografia enche a caixa (cover); na galeria dos espaços vê-se inteira
+     (contain), e uma ao alto deixa azul dos lados — lá o crédito ficava a
+     boiar longe dela. Mede-se o retângulo que a imagem ocupa de facto e o
+     crédito encolhe para dentro dele. */
+  function creditoCanto(caixa) {
+    var c = caixa.querySelector(':scope > .credito');
+    var peca = caixa._creditoPeca;
+    if (!c || !peca) return;
+    c.style.right = c.style.bottom = c.style.maxWidth = '';
+    if (getComputedStyle(peca).objectFit !== 'contain' || !peca.naturalWidth || !peca.clientWidth) return;
+    var bw = peca.clientWidth, bh = peca.clientHeight;
+    var r = Math.min(bw / peca.naturalWidth, bh / peca.naturalHeight);
+    var w = peca.naturalWidth * r, h = peca.naturalHeight * r;
+    var ib = peca.getBoundingClientRect(), cb = caixa.getBoundingClientRect();
+    c.style.right = (cb.right - ib.right + (bw - w) / 2 + 8) + 'px';
+    c.style.bottom = (cb.bottom - ib.bottom + (bh - h) / 2 + 6) + 'px';
+    c.style.maxWidth = Math.max(0, w - 16) + 'px';
   }
 
   function evPeca(src, capa, alt, foco, papel) {
