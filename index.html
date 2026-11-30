@@ -958,6 +958,12 @@ html[lang="en"] .title-art {
 .media--eventos video.is-on { opacity: 1; }
 .media--eventos { position: relative; }
 
+/* Um desenho não se recorta como uma fotografia: cortado perdia as pontas.
+   Vê-se inteiro, e a cor do papel dele enche o que sobrar da célula — a
+   mesma que os cartazes usam (ver IMG_RESIDENCIA.papel). */
+.media--papel { background: #E6DDCE; }
+.media--papel img { object-fit: contain; }
+
 /* O crédito de quem fotografou: pequeno, no canto de baixo à direita, por
    cima da fotografia. À esquerda ficava colado à data e ao título do
    cartaz, que começam logo por baixo, e lia-se como parte deles. Branco com
@@ -3364,8 +3370,10 @@ html.menu-open .menu::before { opacity: 1; }
     <p class="tile__soon" data-i18n="brevemente">Brevemente</p>
   </article>
 
-  <figure class="media">
-    <img src="./teiaimg1.jpg" data-i18n-alt="alt5" alt="Intérprete a saltar num corredor de estantes" loading="lazy">
+  <!-- A imagem das residências artísticas, a mesma dos cartazes delas (ver
+       IMG_RESIDENCIA): é um desenho, e vê-se inteiro sobre a cor do papel. -->
+  <figure class="media media--papel">
+    <img src="./dossier/assets/residencia-artistica.jpg" data-i18n-alt="alt5" alt="Fios pretos, castanhos e bege partem de uma fila de pontos, juntam-se num nó e voltam a abrir-se até outra fila de pontos." loading="lazy">
   </figure>
 
   <!-- O "como chegar?" e o "sobre nós" eram dois cartões com o mesmo destino:
@@ -3955,7 +3963,7 @@ html.menu-open .menu::before { opacity: 1; }
 
       /* --- legendas e textos alternativos --- */
       altAerea: 'Aerial view of Retorta: a Sineira, the bridge over the river Ave, the schools and surroundings',
-      alt5: 'Performer leaping down an aisle of shelving',
+      alt5: 'Black, brown and beige threads leave a row of dots, gather in a knot and open out again to another row of dots.',
       altSaco: 'Natural canvas tote bag printed with the Sineira triangle in blue',
       alt6: 'Gilded altarpiece at the former Retorta Church, beside the granite column',
       vidObras: 'Work under way at the former Retorta Church: the wall being rolled with paint, beside the gilded pulpit and its stair.',
@@ -4271,14 +4279,22 @@ html.menu-open .menu::before { opacity: 1; }
              en: 'Resin 3D prints: a grey head still on its supports, in front of a Venus de Milo.' } },
 
     { dia: 12, mes: 12, ano: 2026,
-      img: 'dossier/assets/workshop-circo.jpg',
+      img: 'dossier/assets/workshop-circo-malabares.jpg',
+      /* É quadrada e o cartaz é 4:3: o recorte sobe um pouco, para a bola
+         lá de cima não perder a cabeça e a mão de baixo ficar (ver evPeca). */
+      foco: '50% 20%',
       bilhetes: null,
       pt: { titulo: 'Workshop de circo', sitio: 'Igreja', natureza: 'Formação',
-            hora: '15h', duracao: '90 minutos', publico: '6–12 anos' },
+            hora: '15h', duracao: '90 minutos', publico: '6–12 anos',
+            /* A biografia, como no 3D, palavra por palavra como veio. */
+            formador: 'Rita Nova', rotuloFormador: 'Formadora',
+            sinopse: 'A Rita é mestre em teatro com especialização em técnica de palhaço, baterista, malabarista e apaixonada por tudo o que depende de tempo e ritmo — e vai orientar o próximo workshop de iniciação a malabares e equilíbrios!' },
       en: { titulo: 'Circus workshop', sitio: 'Church', natureza: 'Training',
-            hora: '15:00', duracao: '90 minutes', publico: 'ages 6–12' },
-      alt: { pt: 'Ilustração de uma figura de cabeça para baixo num trapézio, a rodar quatro arcos, sobre um círculo amarelo.',
-             en: 'Illustration of a figure upside down on a trapeze, spinning four hoops, over a yellow circle.' } },
+            hora: '15:00', duracao: '90 minutes', publico: 'ages 6–12',
+            formador: 'Rita Nova',
+            sinopse: 'Rita holds a master’s degree in theatre with a specialisation in clown technique, and is a drummer, a juggler and in love with everything that depends on timing and rhythm — and will be leading the next introductory workshop in juggling and balancing!' },
+      alt: { pt: 'A formadora a fazer malabares contra uma parede clara: de olhos no ar, com uma bola, um disco e um bastão desenhados a cores por cima da fotografia.',
+             en: 'The instructor juggling against a pale wall, eyes up, with a ball, a flying disc and a stick drawn in colour over the photograph.' } },
 
     { dia: 4, mes: 1, ano: 2027,
       img: 'dossier/assets/nave-2026.jpg',
@@ -5414,7 +5430,9 @@ html.menu-open .menu::before { opacity: 1; }
     if (t.formador) {
       var quem = document.createElement('p');
       quem.className = 'evcard__formador';
-      quem.textContent = lg() === 'en' ? 'Instructor: ' : 'Formador: ';
+      /* "Formador" por omissão; quem é formadora di-lo no 'rotuloFormador'
+         do seu texto. Em inglês "Instructor" serve a todos. */
+      quem.textContent = (t.rotuloFormador || (lg() === 'en' ? 'Instructor' : 'Formador')) + ': ';
       var nome = document.createElement('strong');
       nome.textContent = t.formador;
       quem.appendChild(nome);
