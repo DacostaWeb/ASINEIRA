@@ -2797,7 +2797,7 @@ html.menu-open .menu::before { opacity: 1; }
      ecrã —, é pela linha: com uma linha curta, quem mandava na altura era o
      desenho, e cada palavra punha a sua linha de base onde a sua letra mais
      alta a punha. "equipa" e "missão e valores", que sobem, ficavam quase
-     certas; "espaços", "press" e "contactos", que não sobem, ficavam seis
+     certas; "espaços" e "contactos", que não sobem, ficavam seis
      pixéis acima das outras. Com esta linha, é ela que manda em todas. */
   font-size: var(--menu-h2);
   line-height: 1;
@@ -2810,8 +2810,8 @@ html.menu-open .menu::before { opacity: 1; }
    — o de uma linha do texto que têm ao lado. Não há títulos grandes e
    rótulos pequenos: a coluna da esquerda lê-se toda de uma vez.
 
-   O que desce abaixo da linha de base — o "p" de press, a cauda do "q" de
-   equipa, a cedilha de "espaços" — desce por vertical-align e não por margem
+   O que desce abaixo da linha de base — o "p" e a cedilha de "espaços", a
+   cauda do "q" de equipa — desce por vertical-align e não por margem
    negativa: assim conta para a altura da linha, e o espaço por baixo é o
    mesmo em todas as palavras, desçam elas ou não.
 
@@ -3417,7 +3417,7 @@ html.menu-open .menu::before { opacity: 1; }
               style="--art-pt: url(&quot;fonts/amigodasineira.svg&quot;); --art-w-pt: 355.2390945; --art-h-pt: 45.0375977; --art-base-pt: 9.997;
                      --art-en: url(&quot;fonts/asineirafriend.svg&quot;); --art-w-en: 310.5738803; --art-h-en: 36.3850665; --art-base-en: 0.864;"></span></h2>
       </div>
-      <p class="tile__lead" data-i18n="amP">Faz parte do futuro d'a Sineira. Apoio às Artes.</p>
+      <p class="tile__lead" data-i18n="amP">Faz parte do futuro d'a Sineira. Apoia as Artes.</p>
 
       <!-- A página da adesão, em #amigo e #friend (ver ROUTES). -->
       <div class="tile__body" data-tile-body="Amigos">
@@ -3437,18 +3437,15 @@ html.menu-open .menu::before { opacity: 1; }
               <h3 class="panel-section__title" data-i18n="secAdesao">Adesão</h3>
               <ul class="adesao__lista">
                 <li><span data-i18n="amValorRot">Valor:</span> <strong class="adesao__valor" data-i18n="amValor">20€ / ano</strong></li>
-                <li><span data-i18n="amAd1">Por e-mail, clicando em “Quero ser Amigo”.</span></li>
-                <li><span data-i18n="amAd2">Pagamento por MB&nbsp;WAY, transferência bancária ou numerário (no espaço d'a&nbsp;Sineira).</span>
-                  <small class="adesao__ressalva" data-i18n="amAdPag">Os dados para pagamento seguem por e-&#8288;mail, com a nossa política de privacidade.</small></li>
+                <li><span data-i18n="amAd1">Através de formulário, clicando em “Quero ser Amigo”.</span></li>
+                <li><span data-i18n="amAd2">Pagamento por MB&nbsp;WAY, transferência bancária ou numerário (no espaço d'a&nbsp;Sineira).</span></li>
               </ul>
-              <!-- Como no das novidades, o correio já vai escrito, aqui com os
-                   campos por preencher (ver AM_ADESAO). Ao lado, o endereço à
-                   vista: num computador sem programa de e-mail o mailto não
-                   abre nada, e assim fica para copiar. Um clique seleciona-o
-                   inteiro. -->
+              <!-- A inscrição faz-se num formulário do Google, que abre noutro
+                   separador. Ao lado, o endereço à vista, para quem prefira
+                   escrever. Um clique seleciona-o inteiro. -->
               <div class="adesao__acoes">
                 <a class="tile__cta adesao__botao" id="adesao-cta" data-i18n="amAdCta"
-                   href="mailto:info@asineira.pt?subject=Quero%20ser%20Amigo%20d'a%20Sineira&amp;body=Ol%C3%A1!%0D%0A%0D%0AQuero%20ser%20Amigo%20d'a%20Sineira.%0D%0A%0D%0ANome%3A%20%0D%0AE-mail%20e%2Fou%20Telem%C3%B3vel%3A%20%0D%0ANIF%3A%20%0D%0A%0D%0APrincipais%20interesses%20(assinala%20com%20um%20X%20uma%20ou%20v%C3%A1rias%20op%C3%A7%C3%B5es)%3A%0D%0A%5B%20%5D%20Dan%C3%A7a%0D%0A%5B%20%5D%20Teatro%0D%0A%5B%20%5D%20Performance%0D%0A%5B%20%5D%20M%C3%BAsica%0D%0A%5B%20%5D%20Artes%20Visuais%0D%0A%5B%20%5D%20Artes%20Pl%C3%A1sticas%0D%0A%5B%20%5D%20Fotografia%0D%0A%5B%20%5D%20Cinema%0D%0A%5B%20%5D%20Arquitetura%0D%0A%5B%20%5D%20Natureza%0D%0A">Quero ser Amigo</a>
+                   href="https://forms.gle/J9KsRF5W2M992a4o8" target="_blank" rel="noopener">Quero ser Amigo</a>
                 <p class="adesao__mail"><span data-i18n="amAdMail">ou escreve-&#8288;nos para</span> <span class="adesao__endereco">info@asineira.pt</span></p>
               </div>
             </div>
@@ -3753,27 +3750,8 @@ html.menu-open .menu::before { opacity: 1; }
       </div>
     </section>
 
-    <!-- ===== press | contactos ===== -->
+    <!-- ===== contactos ===== -->
     <section class="menu-item menu-section" data-delay="4">
-      <div class="menu-row">
-        <div class="menu-row__title">
-          <h3 class="menu__h3"><span class="title-txt" data-i18n="secPress">press</span><span
-                class="title-art title-art--festa" aria-hidden="true"
-                style="--art-pt: url(&quot;fonts/press.svg&quot;); --art-w-pt: 112.4765625; --art-h-pt: 34.9394531; --art-base-pt: 9.516;"></span></h3>
-        </div>
-        <div class="menu-row__body">
-          <!-- Só as duas marcas, para descarregar. O ícone tem ficheiro próprio
-               porque o que a página usa é um <symbol> pintado a var(--blue) e
-               var(--cream): as variáveis morrem fora dela, e o que se
-               descarregasse vinha preto. Os caminhos do ficheiro são os
-               mesmos do símbolo. -->
-          <ul class="menu__links">
-            <li><a href="SVG%20a%20Sineira.svg" download data-i18n="prLogo">Logótipo (SVG)</a></li>
-            <li><a href="SVG%20icone%20a%20Sineira.svg" download data-i18n="prIcone">Ícone (SVG)</a></li>
-          </ul>
-        </div>
-      </div>
-
       <div class="menu-row">
         <div class="menu-row__title">
           <h3 class="menu__h3"><span class="title-txt" data-i18n="secContactos">contactos</span><span
@@ -3923,10 +3901,6 @@ html.menu-open .menu::before { opacity: 1; }
       fT0: 'topic', fT1: 'Suggestion / Complaint', fT2: 'Proposals', fT3: 'Information',
       fNote: 'Choose the topic: it decides which inbox the message lands in.',
 
-      /* --- press --- */
-      secPress: 'press',
-      prLogo: 'Logotype (SVG)', prIcone: 'Icon (SVG)',
-
       /* --- sobre nós --- */
       sobreH2: 'about us',
       sobreP: 'Cultural Association and Space.',
@@ -3938,7 +3912,7 @@ html.menu-open .menu::before { opacity: 1; }
 
       /* --- amigo da sineira --- */
       amH2: 'Become a Sineira friend',
-      amP: 'Be part of a Sineira’s future. Support for the Arts.',
+      amP: 'Be part of a Sineira’s future. Support the Arts.',
       amCta: 'I want to hear the news',
       amCard: 'Friend of a Sineira card',
       secVantagens: 'Benefits',
@@ -3949,9 +3923,8 @@ html.menu-open .menu::before { opacity: 1; }
       secAdesao: 'How to join',
       amValorRot: 'Membership fee:',
       amValor: '€20 / year',
-      amAd1: 'By email, by clicking “I want to be a Friend”.',
+      amAd1: 'Through a form, by clicking “I want to be a Friend”.',
       amAd2: 'Payment by MB\u00a0WAY, bank transfer or cash (at a\u00a0Sineira’s premises).',
-      amAdPag: 'Payment details follow by email, together with our privacy policy.',
       amAdCta: 'I want to be a Friend',
       amAdMail: 'or write to us at',
 
@@ -3986,7 +3959,6 @@ html.menu-open .menu::before { opacity: 1; }
   var menuItems = Array.prototype.slice.call(document.querySelectorAll('.menu-item'));
   var closeBtn = document.getElementById('menu-close');
   var amigoCta = document.getElementById('amigo-cta');
-  var adesaoCta = document.getElementById('adesao-cta');
   var tileBtns = Array.prototype.slice.call(document.querySelectorAll('[data-tile]'));
   var tileBodies = {};
   Array.prototype.forEach.call(document.querySelectorAll('[data-tile-body]'), function (el) {
@@ -4048,7 +4020,6 @@ html.menu-open .menu::before { opacity: 1; }
     'equipa':           [0,24.202,51.077,77.215,88.224,114.99,138.1201],
     'team':             [0,15.89,40.327,65.356,102.9434],
     'espacos':          [0,24.072,48.019,74.114,98.491,123.246,149.034,171.5312],
-    'press':            [0,25.438,42.146,66.594,89.863,112.4766],
     'contactos':        [0,23.508,50.137,74.735,91.563,115.683,140.146,156.345,181.792,204.29],
     'contacts':         [0,23.508,50.137,74.735,91.563,115.683,140.146,156.421,178.6914],
     'loja':             [0,8.312,33.953,45.364,69.1924],
@@ -4107,34 +4078,6 @@ html.menu-open .menu::before { opacity: 1; }
           corpo: 'Hello! I would like to keep up with a Sineira’s news :)' }
   };
 
-  /* O do "Quero ser Amigo" é uma ficha de inscrição em texto corrido: um
-     mailto não leva caixas de marcar, por isso cada interesse traz um [ ]
-     onde se escreve o X. As linhas partem-se com \r\n, como o correio pede. */
-  var AM_ADESAO = {
-    pt: { para: 'info@asineira.pt',
-          assunto: "Quero ser Amigo d'a Sineira",
-          corpo: ['Olá!', '',
-                  "Quero ser Amigo d'a Sineira.", '',
-                  'Nome: ',
-                  'E-mail e/ou Telemóvel: ',
-                  'NIF: ', '',
-                  'Principais interesses (assinala com um X uma ou várias opções):',
-                  '[ ] Dança', '[ ] Teatro', '[ ] Performance', '[ ] Música',
-                  '[ ] Artes Visuais', '[ ] Artes Plásticas', '[ ] Fotografia',
-                  '[ ] Cinema', '[ ] Arquitetura', '[ ] Natureza', ''].join('\r\n') },
-    en: { para: 'info@asineira.pt',
-          assunto: 'I want to be a Friend of a Sineira',
-          corpo: ['Hello!', '',
-                  'I want to be a Friend of a Sineira.', '',
-                  'Name: ',
-                  'Email and/or mobile number: ',
-                  'Tax number (NIF): ', '',
-                  'Main interests (mark one or more options with an X):',
-                  '[ ] Dance', '[ ] Theatre', '[ ] Performance', '[ ] Music',
-                  '[ ] Visual Arts', '[ ] Fine Arts', '[ ] Photography',
-                  '[ ] Cinema', '[ ] Architecture', '[ ] Nature', ''].join('\r\n') }
-  };
-
   function amigoMailto(correio, lang) {
     var m = correio[lang === 'en' ? 'en' : 'pt'];
     return 'mailto:' + m.para +
@@ -4175,7 +4118,6 @@ html.menu-open .menu::before { opacity: 1; }
     btnPt.style.opacity = lang === 'pt' ? '1' : '.38';
     btnEn.style.opacity = lang === 'en' ? '1' : '.38';
     amigoCta.href = amigoMailto(AM_MAIL, lang);
-    adesaoCta.href = amigoMailto(AM_ADESAO, lang);
     capHrefs();
 
     /* Depois do texto, porque é o lang do <html> que escolhe o desenho. */
@@ -4310,8 +4252,13 @@ html.menu-open .menu::before { opacity: 1; }
        dizem-nas as duas. */
     { sessoes: [{ dia: 4, diaFim: 9, mes: 1, ano: 2027 },
                 { dia: 8, diaFim: 13, mes: 2, ano: 2027 }],
-      /* A imagem e a descrição dela são as de todas as residências, e não se
-         escrevem aqui (ver IMG_RESIDENCIA). */
+      /* Esta tem imagem própria, a colagem que os autores escolheram, e não
+         a de todas as residências (ver IMG_RESIDENCIA). Vê-se inteira, sobre
+         o castanho do fundo dela. */
+      img: 'dossier/assets/residencia-com-tradicao.jpg',
+      papel: '#7F4834',
+      alt: { pt: 'Três fotografias antigas de crianças mascaradas, sobre fundo castanho com estrelas amarelas: uma menina vestida de princesa, com coroa; um rapaz de boné aos quadrados, camisa branca e calções com suspensórios; uma menina de lenço na cabeça e óculos escuros, com uma mala na mão, equilibrada numa perna.',
+             en: 'Three old photographs of children in costume, on a brown background with yellow stars: a girl dressed as a princess, with a crown; a boy in a checked cap, white shirt and shorts with braces; a girl in a headscarf and sunglasses, holding a bag, balancing on one leg.' },
       bilhetes: null,
       /* O texto inteiro e quem assina estão na ficha (ver PROJETOS); o
          cartaz leva a primeira frase e o "+", como o do Voar. */
@@ -4381,7 +4328,7 @@ html.menu-open .menu::before { opacity: 1; }
 
   /* Todas as residências artísticas levam a mesma imagem, até ordem em
      contrário: é o título que a dá, e uma residência nova não tem de a
-     trazer escrita. É um desenho e não uma fotografia — cortado perdia as
+     trazer escrita. A ordem em contrário é trazer a sua ('img'). É um desenho e não uma fotografia — cortado perdia as
      pontas dos fios —, por isso vê-se inteiro, com a cor do papel dele a
      encher o que sobrar da caixa (ver evPeca). */
   var IMG_RESIDENCIA = {
@@ -4391,7 +4338,7 @@ html.menu-open .menu::before { opacity: 1; }
            en: 'Black, brown and beige threads leave a row of dots, gather in a knot and open out again to another row of dots.' }
   };
   EVENTOS.concat(CONCLUIDOS).forEach(function (e) {
-    if (!/^Residência Artística/i.test(e.pt.titulo)) return;
+    if (!/^Residência Artística/i.test(e.pt.titulo) || e.img) return;
     e.img = IMG_RESIDENCIA.src;
     e.imgs = null;
     e.papel = IMG_RESIDENCIA.papel;
